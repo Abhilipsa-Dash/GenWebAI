@@ -1,0 +1,17 @@
+import dns from "dns"
+import mongoose from "mongoose"
+import dotenv from 'dotenv'
+dotenv.config();
+
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
+const connectDb=async ()=>{
+    try {
+        await mongoose.connect(process.env.MONGO_URI)
+        console.log("db connected")
+    } catch (error) {
+        console.error("db error:", error.message)
+    }
+}
+
+export default connectDb
